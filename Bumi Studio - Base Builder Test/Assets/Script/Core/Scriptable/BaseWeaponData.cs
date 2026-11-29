@@ -12,5 +12,6 @@ namespace SenHayato.Core
         public int Attack;
         public float AttackRange;
         public float AttackSpeed;
+        public Vector2Int cellSize;
     }
 }
