@@ -1,0 +1,17 @@
+{
+    "name": "SenHayatoi.Runtime",
+    "rootNamespace": "",
+    "references": [
+        "GUID:de4e2499f5109c040a5a47c00631edeb",
+        "GUID:4cd8debc92a8e2049b26f4ee6d90ffd8"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
