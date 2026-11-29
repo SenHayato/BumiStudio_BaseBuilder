@@ -28,4 +28,9 @@ namespace SenHayato.Core
     {
         Fast, Normal, Tank
     }
+
+    public enum BaseWeaponState
+    {
+        Idle, Attack, Destroy
+    }
 }
