@@ -1,16 +1,31 @@
+using SenHayato.Core;
 using UnityEngine;
 
-public class GameCheckWaveState : MonoBehaviour
+namespace SenHayato.Runtime
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class GameCheckWaveState : IState
     {
-        
-    }
+        private GameManager _gameManager;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public GameCheckWaveState(GameManager gameManager)
+        {
+            this._gameManager = gameManager;
+        }
+
+        public void Enter()
+        {
+            _gameManager.GameState = GameState.CheckWave;
+            _gameManager.CheckWave();
+        }
+
+        public void Update()
+        {
+            
+        }
+
+        public void Exit()
+        {
+
+        }
     }
 }

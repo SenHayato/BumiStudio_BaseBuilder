@@ -38,4 +38,9 @@ namespace SenHayato.Core
     {
         Building, Preparing, Wave, CheckWave, End
     }
+
+    public enum GameResult
+    {
+        Victory, Lose, OnProgress
+    }
 }

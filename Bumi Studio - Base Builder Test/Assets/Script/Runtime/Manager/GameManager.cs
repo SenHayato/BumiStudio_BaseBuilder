@@ -14,6 +14,7 @@ namespace SenHayato.Runtime
         public int OnWave;
         public int EnemyWave;
         public int EnemyRemaining;
+        public GameResult GameResult;
 
         #region State Machine
         public StateMachine StateMachine;
@@ -28,25 +29,67 @@ namespace SenHayato.Runtime
         {
             StateMachine = new StateMachine(this);
 
-            //state
+            GameBuildingState = new GameBuildingState(this);
+            GamePreparingState = new GamePreparingState(this);
+            GameCheckWaveState = new GameCheckWaveState(this);
+            GameWaveState = new GameWaveState(this);
+            GameEndState = new GameEndState(this);
+
+            //Urutan Game State = Build, Prepare, CheckWave, Wave, CheckWave, End
         }
 
         private void SetUpData()
         {
             MaxWave = _gameData.MaxWave;
-            EnemyWave = _gameData.EnemyCount;
-            EnemyRemaining = EnemyWave;
         }
 
         private void Start()
         {
             SetUpData();
             SetUpStateMachine();
+
+            StateMachine.ChangeState(GameBuildingState);
         }
 
         private void Update()
         {
             StateMachine.Update();
         }
+
+        #region  State Method
+        public void WaveSetUp()
+        {
+            EnemyWave = _gameData.EnemyCount;
+            EnemyRemaining = EnemyWave;
+        }
+
+        public void CheckWave()
+        {
+            if (OnWave < MaxWave)
+            {
+                StateMachine.ChangeState(GameWaveState);
+            }
+            else
+            {
+                StateMachine.ChangeState(GameEndState);
+            }
+        }
+
+        public void EndState(GameResult resutl)
+        {
+            if (resutl == GameResult.Victory)
+            {
+
+            }
+            else if (resutl == GameResult.Lose)
+            {
+
+            }
+            else
+            {
+                return;
+            }
+        }
+        #endregion
     }
 }

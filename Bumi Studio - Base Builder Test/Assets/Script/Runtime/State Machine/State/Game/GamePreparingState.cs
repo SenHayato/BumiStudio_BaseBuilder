@@ -1,6 +1,31 @@
+using SenHayato.Core;
 using UnityEngine;
 
-public class GamePreparingState
+namespace SenHayato.Runtime
 {
-    
+    public class GamePreparingState : IState
+    {
+        private GameManager _gameManager;
+
+        public GamePreparingState(GameManager gameManager)
+        {
+            this._gameManager = gameManager;
+        }
+
+        public void Enter()
+        {
+            _gameManager.GameState = GameState.Preparing;
+            _gameManager.WaveSetUp();
+        }
+
+        public void Update()
+        {
+            
+        }
+
+        public void Exit()
+        {
+
+        }
+    }
 }

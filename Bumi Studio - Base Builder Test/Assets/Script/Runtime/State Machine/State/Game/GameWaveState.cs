@@ -1,6 +1,31 @@
 using UnityEngine;
+using SenHayato.Core;
 
-public class GameWaveState
+namespace SenHayato.Runtime
 {
-    
+    public class GameWaveState : IState
+    {
+        private GameManager _gameManager;
+
+        public GameWaveState(GameManager gameManager)
+        {
+            this._gameManager = gameManager;
+        }
+
+        public void Enter()
+        {
+            _gameManager.GameState = GameState.Wave;
+            _gameManager.OnWave++;
+        }
+
+        public void Update()
+        {
+            
+        }
+
+        public void Exit()
+        {
+
+        }
+    }
 }
