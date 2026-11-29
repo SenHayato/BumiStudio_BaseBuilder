@@ -12,10 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38b80b6bb4c33914aa9f7d8a2255d417, type: 3}
   m_Name: Cannon Turret
   m_EditorClassIdentifier: 
+  BuildingName: Cannon Turret
+  BuildingPrefab: {fileID: 0}
+  PreviewPrefab: {fileID: 0}
+  Size: {x: 1, y: 1}
   Health: 200
   WeaponName: Cannon Turret
   WeaponType: 2
   Attack: 50
   AttackRange: 30
   AttackSpeed: 6
-  cellSize: {x: 2, y: 2}

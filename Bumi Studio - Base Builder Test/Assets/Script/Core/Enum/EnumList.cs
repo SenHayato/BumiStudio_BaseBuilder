@@ -21,7 +21,7 @@ namespace SenHayato.Core
 
     public enum BaseWeaponType
     {
-        Core, Gun, Cannon, Laser
+        Core, Gun, Cannon, Laser, Wall
     }
 
     public enum EnemyType
