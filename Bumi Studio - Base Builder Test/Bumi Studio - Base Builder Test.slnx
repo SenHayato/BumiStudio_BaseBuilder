@@ -1,2 +1,4 @@
 ﻿<Solution>
+  <Project Path="SenHayatoi.Runtime.csproj" />
+  <Project Path="SenHayato.Core.csproj" />
 </Solution>
