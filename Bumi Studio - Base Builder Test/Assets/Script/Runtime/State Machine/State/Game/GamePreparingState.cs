@@ -16,6 +16,7 @@ namespace SenHayato.Runtime
         {
             _gameManager.GameState = GameState.Preparing;
             _gameManager.WaveSetUp();
+            _gameManager.CountdownToStart();
         }
 
         public void Update()

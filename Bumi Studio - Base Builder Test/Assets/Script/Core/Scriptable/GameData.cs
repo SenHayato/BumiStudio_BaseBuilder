@@ -7,5 +7,6 @@ namespace SenHayato.Core
     {
         public int MaxWave;
         public int EnemyCount;
+        public float EnemyIncrease;
     }
 }

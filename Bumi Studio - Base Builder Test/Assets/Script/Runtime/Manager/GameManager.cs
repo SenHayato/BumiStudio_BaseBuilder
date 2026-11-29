@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using SenHayato.Core;
 using UnityEditorInternal;
 using UnityEngine;
@@ -13,6 +14,7 @@ namespace SenHayato.Runtime
         public int MaxWave;
         public int OnWave;
         public int EnemyWave;
+        public float EnemyMultiple;
         public int EnemyRemaining;
         public GameResult GameResult;
 
@@ -60,14 +62,65 @@ namespace SenHayato.Runtime
         public void WaveSetUp()
         {
             EnemyWave = _gameData.EnemyCount;
+            EnemyMultiple = _gameData.EnemyIncrease;
             EnemyRemaining = EnemyWave;
         }
 
+        //Panggil di Play Button di Game UI
+        public void ChangeToPreparing()
+        {
+            StateMachine.ChangeState(GamePreparingState);
+        }
+
+        bool isCountdown = false;
+        float countValue = 3.99f;
+        public void CountdownToStart()
+        {
+            isCountdown = true;
+            StartCoroutine(Countdown());
+        }
+
+        private IEnumerator Countdown()
+        {
+            float countdown = countValue;
+
+            while (countdown > 0f)
+            {
+                countdown -= Time.deltaTime;
+                // Debug.Log($"COuntdown {countdown}");
+                yield return null;
+            }
+
+            isCountdown = false;
+            StartWave();
+        }
+
+        //Check Musuh yang tersisa ketika wave selesai, bis di invoke beberapa detik / ketika musuh dihancurkan
+        public void CheckEnemy()
+        {
+            EnemyActive[] enemyActives =FindObjectsByType<EnemyActive>(FindObjectsInactive.Exclude,
+                    FindObjectsSortMode.None
+                );
+
+            EnemyRemaining = enemyActives.Length;
+
+            if (EnemyRemaining <= 0)
+            {
+                CheckWave();
+            }
+        }
+        
+        private void StartWave()
+        {
+            StateMachine.ChangeState(GameWaveState);
+        }
+
+        //Mungkin bisa ubah private dan hanya jalan ketika musuh dihancurkan
         public void CheckWave()
         {
             if (OnWave < MaxWave)
             {
-                StateMachine.ChangeState(GameWaveState);
+                StartWave();
             }
             else
             {
@@ -75,15 +128,23 @@ namespace SenHayato.Runtime
             }
         }
 
+        //Panggil ketika core hancur atau ketika end game state
+        public void CheckEndState()
+        {
+            
+        }
+
         public void EndState(GameResult resutl)
         {
             if (resutl == GameResult.Victory)
             {
-
+                Debug.Log($"Menang");
+                //Tampilkan font Menang dan back to menu
             }
             else if (resutl == GameResult.Lose)
             {
-
+                //Tampilkan font Kalah dan back to menu
+                Debug.Log($"Kalah");
             }
             else
             {
@@ -91,5 +152,8 @@ namespace SenHayato.Runtime
             }
         }
         #endregion
+        // #region Testing
+        
+        // #endregion
     }
 }
