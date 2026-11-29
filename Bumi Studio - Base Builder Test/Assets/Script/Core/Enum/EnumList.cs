@@ -18,4 +18,14 @@ namespace SenHayato.Core
     {
         Button, Death, Build, Shoot, Walk, Destroy, Wave, Attack
     }
+
+    public enum BaseWeaponType
+    {
+        Core, Gun, Cannon, Laser
+    }
+
+    public enum EnemyType
+    {
+        Fast, Normal, Tank
+    }
 }
