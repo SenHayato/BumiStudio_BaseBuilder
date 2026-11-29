@@ -1,4 +1,5 @@
 using UnityEngine;
+using SenHayato.Core;
 
 namespace SenHayato.Runtime
 {
@@ -6,7 +7,7 @@ namespace SenHayato.Runtime
     {
         public void LoadGameScene()
         {
-            SceneLoader.Instance.LoadScene(SenHayato.Core.SceneName.Game);
+            SceneLoader.Instance.LoadScene(SceneName.Game);
         }
 
         public void ExitGame()
