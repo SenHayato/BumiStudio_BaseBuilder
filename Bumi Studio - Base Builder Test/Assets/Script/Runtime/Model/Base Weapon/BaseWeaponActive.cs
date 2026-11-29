@@ -1,17 +1,12 @@
 using UnityEngine;
 using SenHayato.Core;
-using System.Runtime.InteropServices;
-using UnityEngine.EventSystems;
 
 namespace SenHayato.Runtime
 {
-    public class BaseWeaponActive : MonoBehaviour, IDamagable
+    public class BaseWeaponActive : Building
     {
         [Header("Weapon Data")]
         [SerializeField] private BaseWeaponData _baseWeaponData;
-        public string WeaponName;
-        public int MaxHealth;
-        public int Health;
         public BaseWeaponType WeaponType;
         public BaseWeaponState WeaponState;
         public int Attack;
@@ -26,12 +21,14 @@ namespace SenHayato.Runtime
         public WeaponIdleState WeaponIdle;
         #endregion
 
+        protected override void Awake()
+        {
+            _buildingData = _baseWeaponData;
+            base.Awake();
+        }
+
         private void SetUpData()
         {
-            MaxHealth = Mathf.Max(0, _baseWeaponData.Health);
-            Health = MaxHealth;
-
-            WeaponName = _baseWeaponData.WeaponName;
             WeaponType = _baseWeaponData.WeaponType;
 
             Attack = _baseWeaponData.Attack;
@@ -52,20 +49,27 @@ namespace SenHayato.Runtime
             SetUpStateMachine();
         }
 
-        public void TakeDamage(int damage)
-        {
-            Health = Mathf.Clamp(Health - damage, 0, MaxHealth);
+        // public override void TakeDamage(int damage)
+        // {
+        //     base.TakeDamage(damage);
+        //     Health = Mathf.Clamp(Health - damage, 0, MaxHealth);
 
-            if (Health <= 0)
-            {
-                WeaponDestroy();
-            }
+        //     if (Health <= 0)
+        //     {
+        //         WeaponDestroy();
+        //     }
+        // }
+
+        public override void Death()
+        {
+            base.Death();
+            WeaponDestroy();
         }
         
         private void WeaponDestroy()
         {
             WeaponState = BaseWeaponState.Destroy;
-            Destroy(this, 0.5f);
+            Destroy(gameObject, 0.2f);
         }
 
         private void Update()
