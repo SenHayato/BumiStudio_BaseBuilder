@@ -33,4 +33,9 @@ namespace SenHayato.Core
     {
         Idle, Attack, Destroy
     }
+
+    public enum GameState
+    {
+        Building, Preparing, Wave, CheckWave, End
+    }
 }
