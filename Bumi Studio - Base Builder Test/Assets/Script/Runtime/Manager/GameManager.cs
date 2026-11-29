@@ -87,7 +87,7 @@ namespace SenHayato.Runtime
             while (countdown > 0f)
             {
                 countdown -= Time.deltaTime;
-                // Debug.Log($"COuntdown {countdown}");
+                // Debug.Log($"Countdown {countdown}");
                 yield return null;
             }
 
@@ -121,11 +121,18 @@ namespace SenHayato.Runtime
             if (OnWave < MaxWave)
             {
                 StartWave();
+                EnemyIncreasing();
             }
             else
             {
                 StateMachine.ChangeState(GameEndState);
             }
+        }
+        
+        private void EnemyIncreasing()
+        {
+            EnemyWave *= (int)EnemyMultiple;
+            EnemyRemaining = EnemyWave;
         }
 
         //Panggil ketika core hancur atau ketika end game state
