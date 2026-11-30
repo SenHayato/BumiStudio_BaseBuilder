@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using SenHayato.Core;
@@ -13,6 +11,7 @@ namespace SenHayato.Runtime
         [SerializeField] private LayerMask _playerBase;
         [SerializeField] private Transform _baseTarget;
         [SerializeField] private SpriteRenderer _detectionRenderer;
+        [SerializeField] private bool _showRay;
 
         private void Start()
         {
@@ -20,45 +19,64 @@ namespace SenHayato.Runtime
         }
 
         private Coroutine _damageLoop;
-        private void OnTriggerEnter2D(Collider2D other)
+        private void LookingTarget()
         {
-            if ((_playerBase.value & (1 << other.gameObject.layer)) == 0)
-                return;
+            Vector2 direction = _enemyActive.IsLeft ? Vector2.left : Vector2.right;
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, direction,
+                _enemyActive.AttackRange, _playerBase);
 
-            if (_baseTarget != null)
-                return;
-            _baseTarget = other.transform;
-            _detectionRenderer.enabled = true;
-            _damageLoop = StartCoroutine(GiveDamage(other.GetComponentInParent<IDamagable>()));
-            _enemyActive.StateMachine.ChangeState(_enemyActive.EnemyAttackState);
-
-            Debug.Log($"{other.name} Masuk deteksi");
-        }
-
-        private void OnTriggerExit2D(Collider2D collision)
-        {
-            if (collision.transform != _baseTarget)
-                return;
-
-            _baseTarget = null;
-            _detectionRenderer.enabled = false;
-
-            _enemyActive.StateMachine.ChangeState(_enemyActive.EnemyMoveState);
-            StopCoroutine(_damageLoop);
-        }
-
-        private void CheckTarget()
-        {
-            if (_baseTarget == null)
+            if (_showRay)
             {
-                _enemyActive.StateMachine.ChangeState(_enemyActive.EnemyMoveState);
-                _detectionRenderer.enabled = false;
+                Color rayColor = hit.collider != null ? Color.green : Color.red;
+                Debug.DrawRay(transform.position, direction * _enemyActive.AttackRange, rayColor);
             }
+
+            if (hit.collider != null)
+            {
+                SetTarget(hit.collider);
+                return;
+            }
+
+            ClearTarget();
         }
 
         private void Update()
         {
-            CheckTarget();
+            LookingTarget();
+        }
+
+        private void SetTarget(Collider2D targetCollider)
+        {
+            if (_baseTarget == targetCollider.transform)
+                return;
+
+            ClearTarget();
+            _baseTarget = targetCollider.transform;
+            _detectionRenderer.enabled = true;
+
+            IDamagable damagable = targetCollider.GetComponentInParent<IDamagable>();
+            if (damagable != null)
+            {
+                _damageLoop = StartCoroutine(GiveDamage(damagable));
+            }
+
+            _enemyActive.StateMachine.ChangeState(_enemyActive.EnemyAttackState);
+        }
+
+        private void ClearTarget()
+        {
+            if (_baseTarget == null)
+                return;
+
+            _baseTarget = null;
+            _detectionRenderer.enabled = false;
+            _enemyActive.StateMachine.ChangeState(_enemyActive.EnemyMoveState);
+
+            if (_damageLoop != null)
+            {
+                StopCoroutine(_damageLoop);
+                _damageLoop = null;
+            }
         }
 
         private IEnumerator GiveDamage(IDamagable idamageable)

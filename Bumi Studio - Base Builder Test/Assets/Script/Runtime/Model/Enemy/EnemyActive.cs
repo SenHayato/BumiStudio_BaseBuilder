@@ -22,6 +22,7 @@ namespace SenHayato.Runtime
 
         public int AttackDamage => _attackDamage;
         public float AttackSpeed => _attackSpeed;
+        public float AttackRange => _attackRange;
 
         [Header("Component")]
         [SerializeField] private Rigidbody2D _rigidBody;
