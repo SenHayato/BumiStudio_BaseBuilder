@@ -113,6 +113,7 @@ namespace SenHayato.Runtime
         private void StartWave()
         {
             StateMachine.ChangeState(GameWaveState);
+            ActivateSpawner();
         }
         
         private void ActivateSpawner()

@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: SpawnerData
   m_EditorClassIdentifier: 
   SpawnerInterval: 3
-  EnemyList: []
+  EnemyList:
+  - {fileID: 7642964102609550769, guid: 441771508006bc04fbe948cdd9671547, type: 3}
+  - {fileID: 1603277672234374289, guid: 2cfa5ac56450bdc4784543bfc9d44fcc, type: 3}
