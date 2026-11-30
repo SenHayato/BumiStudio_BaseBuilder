@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5499746144186186305}
   - component: {fileID: 7040056401261360793}
-  - component: {fileID: 3581757094969942002}
+  - component: {fileID: -8572064401346713985}
   - component: {fileID: -7103669344536910607}
   - component: {fileID: 9136269092069914510}
   - component: {fileID: 7518130634329649196}
@@ -91,7 +91,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &3581757094969942002
+--- !u!114 &-8572064401346713985
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -100,7 +100,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2656355542580873987}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be10d7a17aeef444bb7af7c2ff8e14bd, type: 3}
+  m_Script: {fileID: 11500000, guid: fb7780f644e3c8d48949974c17943611, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _buildingData: {fileID: 11400000, guid: 2527beab20f9a034da41c065e162c4eb, type: 2}
