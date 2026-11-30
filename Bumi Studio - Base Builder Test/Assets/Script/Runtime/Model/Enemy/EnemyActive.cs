@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Collections;
 using SenHayato.Core;
 using UnityEngine;
 
@@ -16,7 +18,11 @@ namespace SenHayato.Runtime
         [SerializeField] private float _attackRange;
         [SerializeField] private float _moveSpeed;
         [SerializeField] private bool _isLeft;
-        public UnitState UnitState;
+        public UnitState InState;
+
+        [Header("Component")]
+        [SerializeField] private Rigidbody2D _rigidBody;
+        [SerializeField] private GameObject _attackBox;
 
         #region State Machine
         public StateMachine StateMachine;
@@ -56,8 +62,9 @@ namespace SenHayato.Runtime
         private void Start()
         {
             StateMachineSetUp();
+            StateMachine.ChangeState(EnemyMoveState);
         }
-        
+
         private void StateMachineSetUp()
         {
             StateMachine = new StateMachine(this);
@@ -88,5 +95,75 @@ namespace SenHayato.Runtime
         {
             StateMachine.Update();
         }
+
+        private float _fallMultiplier = 2.5f;
+        private void FixedUpdate()
+        {
+            GravityScale();
+        }
+
+        private void GravityScale()
+        {
+            if (_rigidBody.linearVelocity.y < 0)
+            {
+                _rigidBody.linearVelocity += Vector2.up * Physics2D.gravity.y
+                    * (_fallMultiplier - 1) * Time.fixedDeltaTime;
+            }
+        }
+
+        #region State Method
+        public void Moving()
+        {
+            float direction = 1f;
+            if (IsLeft)
+            {
+                direction *= -1;
+            }
+            _rigidBody.linearVelocity = new Vector2(_moveSpeed * direction,
+                        _rigidBody.linearVelocity.y);
+        }
+
+        private bool inAttacking;
+        private Coroutine _attackCoroutine;
+        public void Attack(bool isAttacking)
+        {
+            if (isAttacking)
+            {
+                if (inAttacking) return;
+
+                inAttacking = true;
+                _attackCoroutine = StartCoroutine(AttackRate());
+            }
+            else
+            {
+                inAttacking = false;
+
+                if (_attackCoroutine != null)
+                {
+                    StopCoroutine(_attackCoroutine);
+                    _attackCoroutine = null;
+                }
+
+                AttackBoxToggler(false);
+            }
+        }
+
+        private IEnumerator AttackRate()
+        {
+            while (inAttacking)
+            {
+                AttackBoxToggler(true);
+                yield return new WaitForSeconds(_attackSpeed);
+
+                AttackBoxToggler(false);
+                yield return new WaitForSeconds(_attackSpeed);
+            }
+        }
+
+        private void AttackBoxToggler(bool isAttacking)
+        {
+            _attackBox.SetActive(isAttacking);
+        }
+        #endregion
     }
 }

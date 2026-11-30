@@ -14,7 +14,7 @@ namespace SenHayato.Runtime
 
         public void Enter()
         {
-
+            _enemyActive.InState = UnitState.Dead;
         }
 
         public void Update()

@@ -14,12 +14,12 @@ namespace SenHayato.Runtime
 
         public void Enter()
         {
-
+            _enemyActive.InState = UnitState.Move;
         }
 
         public void Update()
         {
-
+            _enemyActive.Moving();
         }
         
         public void Exit()

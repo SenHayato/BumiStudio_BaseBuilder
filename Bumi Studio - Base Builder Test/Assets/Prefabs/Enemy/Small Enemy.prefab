@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2170717227974637811, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
       propertyPath: m_Name
-      value: Enemy Root Variant
+      value: Small Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 3333669045943095118, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
       propertyPath: m_Color.b

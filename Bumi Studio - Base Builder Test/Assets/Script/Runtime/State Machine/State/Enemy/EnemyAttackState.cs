@@ -14,7 +14,8 @@ namespace SenHayato.Runtime
 
         public void Enter()
         {
-
+            _enemyActive.InState = UnitState.Attack;
+            _enemyActive.Attack(true);
         }
 
         public void Update()
@@ -24,7 +25,7 @@ namespace SenHayato.Runtime
         
         public void Exit()
         {
-            
+            _enemyActive.Attack(false);
         }
     }
 }

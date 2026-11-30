@@ -15,6 +15,6 @@ MonoBehaviour:
   UnitName: Small Enemy
   Health: 100
   Attack: 10
-  Speed: 10
+  Speed: 1.5
   AttackRange: 6
   AttackSpeed: 2
