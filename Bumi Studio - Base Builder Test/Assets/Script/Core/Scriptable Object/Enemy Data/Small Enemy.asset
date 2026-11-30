@@ -16,5 +16,5 @@ MonoBehaviour:
   Health: 100
   Attack: 10
   Speed: 1.5
-  AttackRange: 6
+  AttackRange: 1.5
   AttackSpeed: 2
