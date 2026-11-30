@@ -33,10 +33,14 @@ namespace SenHayato.Runtime
         }
 
         //Panggil ketika wave start (State Game Manager), perhatikan ketika play mode
+        private Coroutine _spawnCoroutine;
+
         public void StartSpawner()
         {
-            StopCoroutine(SpawnDuration());
-            StartCoroutine(SpawnDuration());
+            if (_spawnCoroutine != null)
+                StopCoroutine(_spawnCoroutine);
+
+            _spawnCoroutine = StartCoroutine(SpawnDuration());
         }
         
         private IEnumerator SpawnDuration()
@@ -44,17 +48,16 @@ namespace SenHayato.Runtime
             float spawnTime = _spawnerDuration;
             while (_gameManager.EnemyRemaining > 0)
             {
-                if (spawnTime > 0)
-                {
-                    spawnTime -= Time.deltaTime;
-                }
-                else
+                spawnTime -= Time.deltaTime;
+
+                if (spawnTime <= 0)
                 {
                     spawnTime = _spawnerDuration;
                     SpawnEnemy();
                 }
+
+                yield return null;
             }
-            yield break;
         }
         
         private void SpawnEnemy()
@@ -62,6 +65,10 @@ namespace SenHayato.Runtime
             int enemyNum = Random.Range(0, _enemyList.Count);
             EnemyActive enemy = Instantiate(_enemyList[enemyNum], transform.position, Quaternion.identity).GetComponent<EnemyActive>();
             enemy.IsLeft = _isLeft;
+            if (_gameManager.EnemyRemaining > 0)
+            {
+                _gameManager.EnemyRemaining--;
+            }
         }
     }
 }
