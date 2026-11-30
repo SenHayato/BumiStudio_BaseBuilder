@@ -16,6 +16,15 @@ namespace SenHayato.Runtime
         [SerializeField] private float _attackRange;
         [SerializeField] private float _moveSpeed;
         [SerializeField] private bool _isLeft;
+        public UnitState UnitState;
+
+        #region State Machine
+        public StateMachine StateMachine;
+        public EnemyIdleState EnemyIdleState;
+        public EnemyAttackState EnemyAttackState;
+        public EnemyDeadState EnemyDeadState;
+        public EnemyMoveState EnemyMoveState;
+        #endregion
 
         public bool IsLeft
         {
@@ -46,7 +55,17 @@ namespace SenHayato.Runtime
 
         private void Start()
         {
+            StateMachineSetUp();
+        }
+        
+        private void StateMachineSetUp()
+        {
+            StateMachine = new StateMachine(this);
 
+            EnemyAttackState = new EnemyAttackState(this);
+            EnemyIdleState = new EnemyIdleState(this);
+            EnemyMoveState = new EnemyMoveState(this);
+            EnemyDeadState = new EnemyDeadState(this);
         }
 
         public void TakeDamage(int damage)
@@ -59,11 +78,16 @@ namespace SenHayato.Runtime
                 Invoke(nameof(Death), 0.3f);
             }
         }
-        
+
         private void Death()
         {
             GameManager.Instance.CheckEnemy();
             Destroy(gameObject);
+        }
+
+        private void Update()
+        {
+            StateMachine.Update();
         }
     }
 }

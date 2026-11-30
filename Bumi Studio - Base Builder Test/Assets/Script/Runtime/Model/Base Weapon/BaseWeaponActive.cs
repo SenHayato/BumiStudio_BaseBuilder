@@ -19,6 +19,8 @@ namespace SenHayato.Runtime
         #region StateMachine
         public StateMachine StateMachine;
         public WeaponIdleState WeaponIdle;
+        public WeaponAttackState WeaponAttackState;
+        public WeaponDestroyState weaponDestroyState;
         #endregion
 
         protected override void Awake()
@@ -41,6 +43,8 @@ namespace SenHayato.Runtime
             StateMachine = new StateMachine(this);
 
             WeaponIdle = new WeaponIdleState(this);
+            weaponDestroyState = new WeaponDestroyState(this);
+            WeaponAttackState = new WeaponAttackState(this);
         }
 
         private void Start()
