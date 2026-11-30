@@ -13,12 +13,14 @@ namespace SenHayato.Runtime
         [SerializeField] private string _unitName;
         [SerializeField] private int _maxHealth;
         [SerializeField] private int _health;
-        [SerializeField] private int _attack;
+        [SerializeField] private int _attackDamage;
         [SerializeField] private float _attackSpeed;
         [SerializeField] private float _attackRange;
         [SerializeField] private float _moveSpeed;
         [SerializeField] private bool _isLeft;
         public UnitState InState;
+
+        public int AttackDamage => _attackDamage;
 
         [Header("Component")]
         [SerializeField] private Rigidbody2D _rigidBody;
@@ -51,7 +53,7 @@ namespace SenHayato.Runtime
             _unitName = _unitData.UnitName;
             _maxHealth = _unitData.Health;
             _health = _maxHealth;
-            _attack = _unitData.Attack;
+            _attackDamage = _unitData.Attack;
             _attackRange = _unitData.AttackRange;
             _attackSpeed = _unitData.AttackSpeed;
             _moveSpeed = _unitData.Speed;
@@ -63,6 +65,7 @@ namespace SenHayato.Runtime
         {
             StateMachineSetUp();
             StateMachine.ChangeState(EnemyMoveState);
+            AttackBoxToggler(false);
         }
 
         private void StateMachineSetUp()
@@ -130,20 +133,17 @@ namespace SenHayato.Runtime
             if (isAttacking)
             {
                 if (inAttacking) return;
-
                 inAttacking = true;
                 _attackCoroutine = StartCoroutine(AttackRate());
             }
             else
             {
                 inAttacking = false;
-
                 if (_attackCoroutine != null)
                 {
                     StopCoroutine(_attackCoroutine);
                     _attackCoroutine = null;
                 }
-
                 AttackBoxToggler(false);
             }
         }
@@ -154,7 +154,6 @@ namespace SenHayato.Runtime
             {
                 AttackBoxToggler(true);
                 yield return new WaitForSeconds(_attackSpeed);
-
                 AttackBoxToggler(false);
                 yield return new WaitForSeconds(_attackSpeed);
             }
