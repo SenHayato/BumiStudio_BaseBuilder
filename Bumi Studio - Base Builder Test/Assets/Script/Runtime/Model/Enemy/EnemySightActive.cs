@@ -65,24 +65,34 @@ namespace SenHayato.Runtime
 
         private void ClearTarget()
         {
-            if (_baseTarget == null)
+            bool hadTarget = _baseTarget != null || _damageLoop != null;
+
+            if (!hadTarget)
+            {
+                _detectionRenderer.enabled = false;
                 return;
+            }
 
             _baseTarget = null;
             _detectionRenderer.enabled = false;
-            _enemyActive.StateMachine.ChangeState(_enemyActive.EnemyMoveState);
-
             if (_damageLoop != null)
             {
                 StopCoroutine(_damageLoop);
                 _damageLoop = null;
             }
+            _enemyActive.StateMachine.ChangeState(_enemyActive.EnemyMoveState);
         }
 
         private IEnumerator GiveDamage(IDamagable idamageable)
         {
             while (true)
             {
+                if (idamageable == null ||
+                    (idamageable is UnityEngine.Object unityObject && unityObject == null))
+                {
+                    yield break;
+                }
+
                 idamageable.TakeDamage(_enemyActive.AttackDamage);
                 yield return new WaitForSeconds(_enemyActive.AttackSpeed);
             }
