@@ -10,6 +10,9 @@ namespace SenHayato.Runtime
         [SerializeField] protected int _maxHealth;
         [SerializeField] protected int _health;
 
+        [Header("Rigidbody")]
+        [SerializeField] private Rigidbody2D _rigidBody;
+
         protected int MaxHealth => _maxHealth;
         protected int Health
         {
@@ -36,6 +39,12 @@ namespace SenHayato.Runtime
         {
             _maxHealth = _buildingData.Health;
             _health = _maxHealth;
+            _rigidBody.bodyType = RigidbodyType2D.Static;
+        }
+
+        public void ApplyGravity()
+        {
+            _rigidBody.bodyType = RigidbodyType2D.Dynamic;
         }
 
         public virtual void TakeDamage(int damage)

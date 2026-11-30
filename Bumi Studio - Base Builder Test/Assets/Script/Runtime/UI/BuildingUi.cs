@@ -7,6 +7,7 @@ namespace SenHayato.Runtime
         public void PlayButton()
         {
             GameManager.Instance.ChangeToPreparing();
+            BaseManager.Instance.PlayModeSetUp();
         }
     }
 }
