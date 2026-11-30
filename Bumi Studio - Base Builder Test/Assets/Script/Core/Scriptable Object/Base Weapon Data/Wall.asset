@@ -15,6 +15,6 @@ MonoBehaviour:
   BuildingName: Wall
   WeaponType: 4
   Health: 100
-  BuildingPrefab: {fileID: 2656355542580873987, guid: 58e1a8e16772a85418e02d07652415d2, type: 3}
-  PreviewPrefab: {fileID: 2656355542580873987, guid: 58e1a8e16772a85418e02d07652415d2, type: 3}
+  BuildingPrefab: {fileID: 6479095323893117825, guid: 412aafb2ec8cff440af39c5e4e6be8f0, type: 3}
+  PreviewPrefab: {fileID: 6479095323893117825, guid: 412aafb2ec8cff440af39c5e4e6be8f0, type: 3}
   Size: {x: 1, y: 1}

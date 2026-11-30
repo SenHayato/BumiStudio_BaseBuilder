@@ -95,10 +95,10 @@ namespace SenHayato.Runtime
             StartWave();
         }
 
-        //Check Musuh yang tersisa ketika wave selesai, bis di invoke beberapa detik / ketika musuh dihancurkan
+        //Check Musuh yang tersisa ketika wave selesai, bisa di invoke beberapa detik / ketika musuh dihancurkan
         public void CheckEnemy()
         {
-            EnemyActive[] enemyActives =FindObjectsByType<EnemyActive>(FindObjectsInactive.Exclude,
+            EnemyActive[] enemyActives = FindObjectsByType<EnemyActive>(FindObjectsInactive.Exclude,
                     FindObjectsSortMode.None
                 );
 
@@ -109,10 +109,21 @@ namespace SenHayato.Runtime
                 CheckWave();
             }
         }
-        
+
         private void StartWave()
         {
             StateMachine.ChangeState(GameWaveState);
+        }
+        
+        private void ActivateSpawner()
+        {
+            EnemySpawnerActive[] enemySpawners = FindObjectsByType<EnemySpawnerActive>(
+                FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+
+            foreach(var spawner in enemySpawners)
+            {
+                spawner.StartSpawner();
+            }
         }
 
         //Mungkin bisa ubah private dan hanya jalan ketika musuh dihancurkan

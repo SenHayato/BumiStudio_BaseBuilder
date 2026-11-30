@@ -15,6 +15,6 @@ MonoBehaviour:
   BuildingName: Core
   WeaponType: 0
   Health: 1000
-  BuildingPrefab: {fileID: 2656355542580873987, guid: 6016b9694d3607e4aac60c075359fea5, type: 3}
-  PreviewPrefab: {fileID: 2656355542580873987, guid: 6016b9694d3607e4aac60c075359fea5, type: 3}
+  BuildingPrefab: {fileID: 6479095323893117825, guid: c5ac1f6e5651d80478067d48cd983634, type: 3}
+  PreviewPrefab: {fileID: 6479095323893117825, guid: c5ac1f6e5651d80478067d48cd983634, type: 3}
   Size: {x: 1, y: 1}

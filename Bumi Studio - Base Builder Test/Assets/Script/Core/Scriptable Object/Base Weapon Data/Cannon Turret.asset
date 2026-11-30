@@ -15,8 +15,8 @@ MonoBehaviour:
   BuildingName: Cannon Turret
   WeaponType: 2
   Health: 200
-  BuildingPrefab: {fileID: 2656355542580873987, guid: c52d2457dd60f5b459e6f213d40d74a1, type: 3}
-  PreviewPrefab: {fileID: 2656355542580873987, guid: c52d2457dd60f5b459e6f213d40d74a1, type: 3}
+  BuildingPrefab: {fileID: 899072187733058777, guid: 3d257cfdbae305c4e923f4b6abccc4db, type: 3}
+  PreviewPrefab: {fileID: 899072187733058777, guid: 3d257cfdbae305c4e923f4b6abccc4db, type: 3}
   Size: {x: 2, y: 2}
   WeaponName: Cannon Turret
   Attack: 50

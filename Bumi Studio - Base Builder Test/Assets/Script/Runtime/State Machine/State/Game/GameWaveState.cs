@@ -1,5 +1,6 @@
 using UnityEngine;
 using SenHayato.Core;
+using System.Collections.Generic;
 
 namespace SenHayato.Runtime
 {

@@ -1,16 +1,21 @@
+using SenHayato.Core;
 using UnityEngine;
 
-public class EnemyActive : MonoBehaviour
+namespace SenHayato.Runtime
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class EnemyActive : MonoBehaviour
     {
-        
-    }
+        [Header("Enemy Data")]
+        [SerializeField] private UnitData _unitData;
+        [SerializeField] private bool _isLeft;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public bool IsLeft
+        {
+            get => _isLeft;
+            set
+            {
+                _isLeft = value;
+            }
+        }
     }
 }
