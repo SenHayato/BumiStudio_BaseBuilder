@@ -74,7 +74,6 @@ namespace SenHayato.Runtime
 
             if (_health <= 0)
             {
-
                 Invoke(nameof(Death), 0.3f);
             }
         }
