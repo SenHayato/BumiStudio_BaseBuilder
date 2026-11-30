@@ -21,10 +21,11 @@ namespace SenHayato.Runtime
         public UnitState InState;
 
         public int AttackDamage => _attackDamage;
+        public float AttackSpeed => _attackSpeed;
 
         [Header("Component")]
         [SerializeField] private Rigidbody2D _rigidBody;
-        [SerializeField] private GameObject _attackBox;
+        [SerializeField] private Transform _detectionPost;
 
         #region State Machine
         public StateMachine StateMachine;
@@ -122,6 +123,11 @@ namespace SenHayato.Runtime
             {
                 direction *= -1;
             }
+
+            Vector3 scale = _detectionPost.localScale;
+            scale.x = Mathf.Abs(scale.x) * direction;
+            _detectionPost.localScale = scale;
+
             _rigidBody.linearVelocity = new Vector2(_moveSpeed * direction,
                         _rigidBody.linearVelocity.y);
         }
@@ -130,38 +136,23 @@ namespace SenHayato.Runtime
         private Coroutine _attackCoroutine;
         public void Attack(bool isAttacking)
         {
-            if (isAttacking)
-            {
-                if (inAttacking) return;
-                inAttacking = true;
-                _attackCoroutine = StartCoroutine(AttackRate());
-            }
-            else
-            {
-                inAttacking = false;
-                if (_attackCoroutine != null)
-                {
-                    StopCoroutine(_attackCoroutine);
-                    _attackCoroutine = null;
-                }
-                AttackBoxToggler(false);
-            }
+            AttackBoxToggler(isAttacking);
         }
 
-        private IEnumerator AttackRate()
-        {
-            while (inAttacking)
-            {
-                AttackBoxToggler(true);
-                yield return new WaitForSeconds(_attackSpeed);
-                AttackBoxToggler(false);
-                yield return new WaitForSeconds(_attackSpeed);
-            }
-        }
+        // private IEnumerator AttackRate()
+        // {
+        //     while (inAttacking)
+        //     {
+        //         AttackBoxToggler(true);
+        //         yield return new WaitForSeconds(_attackSpeed);
+        //         AttackBoxToggler(false);
+        //         yield return new WaitForSeconds(_attackSpeed);
+        //     }
+        // }
 
         private void AttackBoxToggler(bool isAttacking)
         {
-            _attackBox.SetActive(isAttacking);
+            // _attackBox.SetActive(isAttacking);
         }
         #endregion
     }

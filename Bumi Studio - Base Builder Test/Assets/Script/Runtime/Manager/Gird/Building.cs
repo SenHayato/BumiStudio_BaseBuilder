@@ -58,7 +58,7 @@ namespace SenHayato.Runtime
         
         public virtual void Death()
         {
-            
+            Destroy(gameObject, 0.2f);
         }
     }
 }

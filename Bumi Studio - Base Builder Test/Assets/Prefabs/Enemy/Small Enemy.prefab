@@ -68,8 +68,13 @@ PrefabInstance:
       propertyPath: _unitData
       value: 
       objectReference: {fileID: 11400000, guid: cd477b735956fec439c30b9bf67eb76e, type: 2}
+    - target: {fileID: 4311593283662721547, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
+      propertyPath: _attackBox
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 2869510388328927307, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}

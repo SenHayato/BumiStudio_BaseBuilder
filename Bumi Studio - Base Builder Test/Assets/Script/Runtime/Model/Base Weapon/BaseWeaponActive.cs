@@ -3,7 +3,7 @@ using SenHayato.Core;
 
 namespace SenHayato.Runtime
 {
-    public class BaseWeaponActive : Building
+    public class BaseWeaponActive : Building, IDamagable
     {
         [Header("Weapon Data")]
         [SerializeField] private BaseWeaponData _baseWeaponData;
@@ -73,7 +73,6 @@ namespace SenHayato.Runtime
         private void WeaponDestroy()
         {
             WeaponState = BaseWeaponState.Destroy;
-            Destroy(gameObject, 0.2f);
         }
 
         private void Update()
