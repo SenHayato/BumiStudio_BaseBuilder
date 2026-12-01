@@ -1,5 +1,6 @@
 using UnityEngine;
 using SenHayato.Core;
+using System.Collections;
 
 namespace SenHayato.Runtime
 {
@@ -9,7 +10,6 @@ namespace SenHayato.Runtime
         [SerializeField] private BaseWeaponActive _baseWeaponActive;
         [SerializeField] private LayerMask _enemyLayer;
         [SerializeField] private Transform _target;
-        [Tooltip("Set to 0 to use the weapon AttackRange.")]
         private float _castRadius;
         [SerializeField] private Transform _spriteRadar;
         [SerializeField] private bool _showRay = true;
@@ -88,8 +88,6 @@ namespace SenHayato.Runtime
                 _spriteRadar.localScale = _spriteRadarInitialScale * scaleMultiplier;
                 return;
             }
-
-            // Fallback for objects without a SpriteRenderer.
             _spriteRadar.localScale = new Vector3(diameter, diameter, _spriteRadarInitialScale.z);
         }
 
@@ -101,18 +99,29 @@ namespace SenHayato.Runtime
             return Mathf.Max(0f, _baseWeaponActive.AttackRange);
         }
 
+        private Coroutine _damageLoop;
         private void SetTarget(Transform target)
         {
+            if (_target != null)
+                return;
+                
             _target = target;
             _baseWeaponActive.EnemyTarget = target;
+            _baseWeaponActive.StateMachine.ChangeState(_baseWeaponActive.WeaponAttackState);
+            _damageLoop = StartCoroutine(GiveDamage(target.GetComponentInParent<IDamagable>()));
         }
 
         private void ClearTarget()
         {
+            StopCoroutine(_damageLoop);
+            _damageLoop = null;
             _target = null;
 
             if (_baseWeaponActive != null)
+            {
                 _baseWeaponActive.EnemyTarget = null;
+                _baseWeaponActive.StateMachine.ChangeState(_baseWeaponActive.WeaponIdle);
+            }
         }
 
         private static void DrawDebugCircle(Vector2 center, float radius, Color color)
@@ -127,6 +136,15 @@ namespace SenHayato.Runtime
                 Vector2 nextPoint = center + new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * radius;
                 Debug.DrawLine(previousPoint, nextPoint, color);
                 previousPoint = nextPoint;
+            }
+        }
+
+        private IEnumerator GiveDamage(IDamagable idamageable)
+        {
+            while (true)
+            {
+                idamageable.TakeDamage(_baseWeaponActive.Attack);
+                yield return new WaitForSeconds(_baseWeaponActive.AttackSpeed);
             }
         }
     }
