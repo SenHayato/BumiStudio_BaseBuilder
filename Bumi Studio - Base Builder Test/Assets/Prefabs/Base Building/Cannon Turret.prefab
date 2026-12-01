@@ -162,3 +162,9 @@ MonoBehaviour:
   _target: {fileID: 0}
   _spriteRadar: {fileID: 6944578092495205093}
   _showRay: 1
+  _bulletRenderer: {fileID: 8349528282202409080}
+--- !u!120 &8349528282202409080 stripped
+LineRenderer:
+  m_CorrespondingSourceObject: {fileID: 3122809701535672856, guid: 40388e0e71406434f8148d133432e861, type: 3}
+  m_PrefabInstance: {fileID: 6379640642048221792}
+  m_PrefabAsset: {fileID: 0}

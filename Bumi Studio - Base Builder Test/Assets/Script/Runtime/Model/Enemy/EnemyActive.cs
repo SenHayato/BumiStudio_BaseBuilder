@@ -86,14 +86,14 @@ namespace SenHayato.Runtime
 
             if (_health <= 0)
             {
-                Invoke(nameof(Death), 0.3f);
+                Death();
             }
         }
 
         private void Death()
         {
             GameManager.Instance.CheckEnemy();
-            Destroy(gameObject);
+            Destroy(gameObject, 0.2f);
         }
 
         private void Update()
