@@ -11,7 +11,29 @@ namespace SenHayato.Runtime
         [SerializeField] private Transform _target;
         [Tooltip("Set to 0 to use the weapon AttackRange.")]
         private float _castRadius;
+        [SerializeField] private Transform _spriteRadar;
         [SerializeField] private bool _showRay = true;
+
+        private SpriteRenderer _spriteRadarRenderer;
+        private Vector3 _spriteRadarInitialScale;
+        private float _spriteRadarInitialWorldWidth;
+
+        private void Awake()
+        {
+            GetSpriteRadar();
+        }
+
+        private void GetSpriteRadar()
+        {
+             if (_spriteRadar == null)
+                return;
+
+            _spriteRadarRenderer = _spriteRadar.GetComponent<SpriteRenderer>();
+            _spriteRadarInitialScale = _spriteRadar.localScale;
+
+            if (_spriteRadarRenderer != null)
+                _spriteRadarInitialWorldWidth = _spriteRadarRenderer.bounds.size.x;
+        }
 
         private void Update()
         {
@@ -27,6 +49,7 @@ namespace SenHayato.Runtime
             }
 
             float radius = GetRadius();
+            UpdateSpriteRadar(radius);
             RaycastHit2D hit = Physics2D.CircleCast(transform.position,radius,Vector2.right,0f,
                             _enemyLayer);
 
@@ -50,6 +73,24 @@ namespace SenHayato.Runtime
             }
 
             SetTarget(closestTarget);
+        }
+
+        private void UpdateSpriteRadar(float radius)
+        {
+            if (_spriteRadar == null)
+                return;
+
+            float diameter = radius * 2f;
+
+            if (_spriteRadarRenderer != null && _spriteRadarInitialWorldWidth > 0f)
+            {
+                float scaleMultiplier = diameter / _spriteRadarInitialWorldWidth;
+                _spriteRadar.localScale = _spriteRadarInitialScale * scaleMultiplier;
+                return;
+            }
+
+            // Fallback for objects without a SpriteRenderer.
+            _spriteRadar.localScale = new Vector3(diameter, diameter, _spriteRadarInitialScale.z);
         }
 
         private float GetRadius()

@@ -133,6 +133,11 @@ Rigidbody2D:
   m_CorrespondingSourceObject: {fileID: 5410909123123117455, guid: 40388e0e71406434f8148d133432e861, type: 3}
   m_PrefabInstance: {fileID: 6379640642048221792}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &6944578092495205093 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4100828348308983941, guid: 40388e0e71406434f8148d133432e861, type: 3}
+  m_PrefabInstance: {fileID: 6379640642048221792}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8330452801529740548 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3103754144729243492, guid: 40388e0e71406434f8148d133432e861, type: 3}
@@ -155,5 +160,5 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _target: {fileID: 0}
-  _castRadius: 0
+  _spriteRadar: {fileID: 6944578092495205093}
   _showRay: 1
