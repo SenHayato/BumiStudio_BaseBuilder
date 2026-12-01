@@ -20,5 +20,5 @@ MonoBehaviour:
   Size: {x: 1, y: 1}
   WeaponName: Gun Turret
   Attack: 10
-  AttackRange: 20
+  AttackRange: 4
   AttackSpeed: 2

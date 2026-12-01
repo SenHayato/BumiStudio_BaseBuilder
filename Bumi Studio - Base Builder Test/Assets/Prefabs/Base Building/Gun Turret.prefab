@@ -72,6 +72,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6121284941292422841, guid: 40388e0e71406434f8148d133432e861, type: 3}
       insertIndex: 2
       addedObject: {fileID: 6392674676194519477}
+    - targetCorrespondingSourceObject: {fileID: 3103754144729243492, guid: 40388e0e71406434f8148d133432e861, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4781851999358901184}
   m_SourcePrefab: {fileID: 100100000, guid: 40388e0e71406434f8148d133432e861, type: 3}
 --- !u!1 &899072187733058777 stripped
 GameObject:
@@ -106,3 +109,27 @@ Rigidbody2D:
   m_CorrespondingSourceObject: {fileID: 5410909123123117455, guid: 40388e0e71406434f8148d133432e861, type: 3}
   m_PrefabInstance: {fileID: 6379640642048221792}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8330452801529740548 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3103754144729243492, guid: 40388e0e71406434f8148d133432e861, type: 3}
+  m_PrefabInstance: {fileID: 6379640642048221792}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4781851999358901184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8330452801529740548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d9406e214a5b94488c3d63d15a12551, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _baseWeaponActive: {fileID: 6392674676194519477}
+  _enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  _target: {fileID: 0}
+  _castRadius: 0
+  _showRay: 1

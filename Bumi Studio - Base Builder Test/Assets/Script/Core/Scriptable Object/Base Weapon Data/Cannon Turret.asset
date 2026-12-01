@@ -20,5 +20,5 @@ MonoBehaviour:
   Size: {x: 2, y: 2}
   WeaponName: Cannon Turret
   Attack: 50
-  AttackRange: 30
+  AttackRange: 5.25
   AttackSpeed: 6
