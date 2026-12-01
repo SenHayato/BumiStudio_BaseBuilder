@@ -48,4 +48,9 @@ namespace SenHayato.Core
     {
         Victory, Lose, OnProgress
     }
+
+    public enum VisualEffectType
+    {
+        Smoke, Explosion, Spark, Burst
+    }
 }

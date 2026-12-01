@@ -750,7 +750,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b71ca770688e77741ae31fe5914ea02b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _buildingPanel: {fileID: 2102800789}
+  _buildingPanel: {fileID: 1625874506}
   _buildText: {fileID: 2102800791}
   _baseTransform: {fileID: 1842265778}
 --- !u!1 &156725311

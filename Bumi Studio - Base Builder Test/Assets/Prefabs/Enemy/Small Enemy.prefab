@@ -52,6 +52,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: Small Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 2687017354195697634, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
+      propertyPath: m_Size.x
+      value: 0.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 2687017354195697634, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
+      propertyPath: m_Size.y
+      value: 0.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2687017354195697634, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -39434671456230756, guid: 3ed5704eeefc1ff48bfb1577d238b427, type: 3}
+    - target: {fileID: 2687017354195697634, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3174823676566873378, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3174823676566873378, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3174823676566873378, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.246
+      objectReference: {fileID: 0}
     - target: {fileID: 3333669045943095118, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
       propertyPath: m_Color.b
       value: 0.32912067
@@ -63,6 +91,10 @@ PrefabInstance:
     - target: {fileID: 3333669045943095118, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
       propertyPath: m_Color.r
       value: 0.8113208
+      objectReference: {fileID: 0}
+    - target: {fileID: 3333669045943095118, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4311593283662721547, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
       propertyPath: _unitData

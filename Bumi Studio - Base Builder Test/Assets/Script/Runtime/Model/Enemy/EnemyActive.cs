@@ -27,6 +27,7 @@ namespace SenHayato.Runtime
         [Header("Component")]
         [SerializeField] private Rigidbody2D _rigidBody;
         [SerializeField] private Transform _detectionPost;
+        [SerializeField] private SpriteRenderer _spriteRenderer;
 
         #region State Machine
         public StateMachine StateMachine;
@@ -132,6 +133,7 @@ namespace SenHayato.Runtime
             if (IsLeft)
             {
                 direction *= -1;
+                _spriteRenderer.flipX = true;
             }
 
             Vector3 scale = _detectionPost.localScale;
