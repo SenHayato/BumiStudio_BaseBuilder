@@ -51,6 +51,6 @@ namespace SenHayato.Core
 
     public enum VisualEffectType
     {
-        Smoke, Explosion, Spark, Burst
+        Explosion, Spark, Burst
     }
 }
