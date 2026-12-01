@@ -15,6 +15,7 @@ namespace SenHayato.Runtime
 
         [Header("Weapon Target")]
         public Transform EnemyTarget;
+        [SerializeField] private GameObject _sprireRadarObj;
 
         #region StateMachine
         public StateMachine StateMachine;
@@ -51,6 +52,8 @@ namespace SenHayato.Runtime
         {
             SetUpData();
             SetUpStateMachine();
+            ActivateWeapon(false);
+            StateMachine.ChangeState(WeaponIdle);
         }
 
         // public override void TakeDamage(int damage)
@@ -80,10 +83,10 @@ namespace SenHayato.Runtime
             StateMachine.Update();
         }
 
-        #region Method
-        public void SetTarget()
+        #region State Method
+        public void ActivateWeapon(bool trigger)
         {
-            
+            _sprireRadarObj.SetActive(trigger);
         }
         #endregion
     }

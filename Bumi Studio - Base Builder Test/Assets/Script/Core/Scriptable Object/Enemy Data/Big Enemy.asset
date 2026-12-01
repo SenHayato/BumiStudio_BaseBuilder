@@ -17,4 +17,4 @@ MonoBehaviour:
   Attack: 30
   Speed: 1
   AttackRange: 2.5
-  AttackSpeed: 7
+  AttackSpeed: 4

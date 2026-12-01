@@ -15,6 +15,7 @@ namespace SenHayato.Runtime
         public void Enter()
         {
             _gameManager.GameState = GameState.End;
+            _gameManager.CheckEndState();
         }
 
         public void Update()

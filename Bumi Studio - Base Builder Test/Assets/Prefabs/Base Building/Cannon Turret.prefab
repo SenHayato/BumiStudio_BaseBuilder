@@ -128,6 +128,7 @@ MonoBehaviour:
   AttackRange: 0
   AttackSpeed: 0
   EnemyTarget: {fileID: 0}
+  _sprireRadarObj: {fileID: 9120424882671821066}
 --- !u!50 &1413673371828330479 stripped
 Rigidbody2D:
   m_CorrespondingSourceObject: {fileID: 5410909123123117455, guid: 40388e0e71406434f8148d133432e861, type: 3}
@@ -158,7 +159,7 @@ MonoBehaviour:
   _baseWeaponActive: {fileID: 6392674676194519477}
   _enemyLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 64
   _target: {fileID: 0}
   _spriteRadar: {fileID: 6944578092495205093}
   _showRay: 1
@@ -166,5 +167,10 @@ MonoBehaviour:
 --- !u!120 &8349528282202409080 stripped
 LineRenderer:
   m_CorrespondingSourceObject: {fileID: 3122809701535672856, guid: 40388e0e71406434f8148d133432e861, type: 3}
+  m_PrefabInstance: {fileID: 6379640642048221792}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &9120424882671821066 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2745871166725178218, guid: 40388e0e71406434f8148d133432e861, type: 3}
   m_PrefabInstance: {fileID: 6379640642048221792}
   m_PrefabAsset: {fileID: 0}

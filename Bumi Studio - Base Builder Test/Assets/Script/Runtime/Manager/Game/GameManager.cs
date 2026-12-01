@@ -114,16 +114,28 @@ namespace SenHayato.Runtime
         {
             StateMachine.ChangeState(GameWaveState);
             ActivateSpawner();
+            ActivateBaseWeapon();
         }
-        
+
         private void ActivateSpawner()
         {
             EnemySpawnerActive[] enemySpawners = FindObjectsByType<EnemySpawnerActive>(
                 FindObjectsInactive.Exclude, FindObjectsSortMode.None);
 
-            foreach(var spawner in enemySpawners)
+            foreach (var spawner in enemySpawners)
             {
                 spawner.StartSpawner();
+            }
+        }
+        
+        private void ActivateBaseWeapon()
+        {
+            BaseWeaponActive[] baseWeapons = FindObjectsByType<BaseWeaponActive>(
+                FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+
+            foreach (var weapon in baseWeapons)
+            {
+                weapon.ActivateWeapon(true);
             }
         }
 
@@ -150,10 +162,10 @@ namespace SenHayato.Runtime
         //Panggil ketika core hancur atau ketika end game state
         public void CheckEndState()
         {
-            
+            EndState(GameResult);
         }
 
-        public void EndState(GameResult resutl)
+        private void EndState(GameResult resutl)
         {
             if (resutl == GameResult.Victory)
             {
@@ -169,6 +181,18 @@ namespace SenHayato.Runtime
             {
                 return;
             }
+        }
+
+        public void GameVictory()
+        {
+            GameResult = GameResult.Victory;
+            StateMachine.ChangeState(GameEndState);
+        }
+
+        public void GameOver()
+        {
+            GameResult = GameResult.Lose;
+            StateMachine.ChangeState(GameEndState);
         }
         #endregion
         // #region Testing

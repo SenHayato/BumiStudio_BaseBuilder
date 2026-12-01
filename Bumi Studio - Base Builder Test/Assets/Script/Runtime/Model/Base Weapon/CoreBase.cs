@@ -6,8 +6,8 @@ namespace SenHayato.Runtime
     {
         public override void Death()
         {
+            GameManager.Instance.GameOver();
             base.Death();
-            //Panggil method kalah di game manager
         }
     }
 }
