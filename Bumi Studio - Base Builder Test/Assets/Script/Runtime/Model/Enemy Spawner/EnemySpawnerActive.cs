@@ -10,6 +10,7 @@ namespace SenHayato.Runtime
         [Header("Spawner Data")]
         [SerializeField] private SpawnerData _spawnerData;
         [SerializeField] private float _spawnerDuration;
+        [SerializeField] private float _spawnTime;
         [SerializeField] private List<GameObject> _enemyList;
         [SerializeField] private bool _isLeft; //Indikasi jika musush harus bergerak ke kiri
 
@@ -45,14 +46,14 @@ namespace SenHayato.Runtime
         
         private IEnumerator SpawnDuration()
         {
-            float spawnTime = _spawnerDuration;
+            _spawnTime = _spawnerDuration;
             while (_gameManager.EnemyRemaining > 0)
             {
-                spawnTime -= Time.deltaTime;
+                _spawnTime -= Time.deltaTime;
 
-                if (spawnTime <= 0)
+                if (_spawnTime <= 0)
                 {
-                    spawnTime = _spawnerDuration;
+                    _spawnTime = _spawnerDuration;
                     SpawnEnemy();
                 }
 

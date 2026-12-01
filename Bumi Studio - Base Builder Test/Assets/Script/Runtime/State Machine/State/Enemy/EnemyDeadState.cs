@@ -15,6 +15,8 @@ namespace SenHayato.Runtime
         public void Enter()
         {
             _enemyActive.InState = UnitState.Dead;
+            GameManager.Instance.CheckEnemy();
+            _enemyActive.DestroyEnemy();
         }
 
         public void Update()

@@ -92,8 +92,17 @@ namespace SenHayato.Runtime
 
         private void Death()
         {
+            StateMachine.ChangeState(EnemyDeadState);
+        }
+
+        public void DestroyEnemy()
+        {
+            Destroy(gameObject);
+        }   
+
+        private void OnDestroy()
+        {
             GameManager.Instance.CheckEnemy();
-            Destroy(gameObject, 0.2f);
         }
 
         private void Update()

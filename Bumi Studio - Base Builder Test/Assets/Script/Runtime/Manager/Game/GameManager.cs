@@ -102,9 +102,9 @@ namespace SenHayato.Runtime
                     FindObjectsSortMode.None
                 );
 
-            EnemyRemaining = enemyActives.Length;
+            int enemyOnGame = enemyActives.Length;
 
-            if (EnemyRemaining <= 0)
+            if (EnemyRemaining <= 0 && enemyOnGame <= 0)
             {
                 CheckWave();
             }
@@ -113,6 +113,7 @@ namespace SenHayato.Runtime
         private void StartWave()
         {
             StateMachine.ChangeState(GameWaveState);
+            EnemyRemaining = EnemyWave;
             ActivateSpawner();
             ActivateBaseWeapon();
         }
@@ -144,11 +145,12 @@ namespace SenHayato.Runtime
         {
             if (OnWave < MaxWave)
             {
-                StartWave();
                 EnemyIncreasing();
+                StartWave();
             }
             else
             {
+                GameVictory();
                 StateMachine.ChangeState(GameEndState);
             }
         }
@@ -185,12 +187,18 @@ namespace SenHayato.Runtime
 
         public void GameVictory()
         {
+            if (GameResult == GameResult.Victory)
+                return;
+
             GameResult = GameResult.Victory;
             StateMachine.ChangeState(GameEndState);
         }
 
         public void GameOver()
         {
+            if (GameResult == GameResult.Lose)
+                return;
+
             GameResult = GameResult.Lose;
             StateMachine.ChangeState(GameEndState);
         }
