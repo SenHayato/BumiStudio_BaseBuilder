@@ -17,6 +17,7 @@ namespace SenHayato.Runtime
         {
             _gameManager.GameState = GameState.Wave;
             _gameManager.OnWave++;
+            GameUI.Instance.WaveUpdate(_gameManager.OnWave);
         }
 
         public void Update()

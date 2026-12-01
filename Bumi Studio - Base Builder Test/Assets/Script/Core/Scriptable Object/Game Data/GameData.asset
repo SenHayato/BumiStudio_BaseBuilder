@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxWave: 3
   EnemyCount: 2
-  EnemyIncrease: 1
+  EnemyIncrease: 2

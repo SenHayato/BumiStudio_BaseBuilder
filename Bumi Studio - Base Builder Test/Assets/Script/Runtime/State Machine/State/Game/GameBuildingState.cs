@@ -16,6 +16,8 @@ namespace SenHayato.Runtime
         {
             _gameManager.GameState = GameState.Building;
             _gameManager.GameResult = GameResult.OnProgress;
+            BuildingUi.Instance.HudToggler(true);
+            GameUI.Instance.HudToggler(false);
         }
 
         public void Update()
@@ -25,7 +27,7 @@ namespace SenHayato.Runtime
 
         public void Exit()
         {
-
+            BuildingUi.Instance.HudToggler(true);
         }
     }
 }

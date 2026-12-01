@@ -73,10 +73,12 @@ namespace SenHayato.Runtime
 
             _selectedBuilding = buildingData;
 
-            GameObject preview = Instantiate(
-                _selectedBuilding.PreviewPrefab, _rootPlacement
-            );
+            GameObject preview = Instantiate(_selectedBuilding.PreviewPrefab,
+                _rootPlacement);
 
+            preview.transform.localPosition = Vector3.zero;
+            preview.transform.localRotation = Quaternion.identity;
+            Debug.Log($"preview: {preview.name} di posisi {preview.transform.position}");
             _currentPreview = preview.GetComponent<BuildingPreview>();
 
             if (_currentPreview == null)

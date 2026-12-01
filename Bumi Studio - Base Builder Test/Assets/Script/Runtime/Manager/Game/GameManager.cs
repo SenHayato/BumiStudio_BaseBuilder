@@ -83,10 +83,10 @@ namespace SenHayato.Runtime
         private IEnumerator Countdown()
         {
             float countdown = countValue;
-
             while (countdown > 0f)
             {
                 countdown -= Time.deltaTime;
+                GameUI.Instance.CountdownUpdate(countdown);
                 // Debug.Log($"Countdown {countdown}");
                 yield return null;
             }
@@ -114,6 +114,7 @@ namespace SenHayato.Runtime
         {
             StateMachine.ChangeState(GameWaveState);
             EnemyRemaining = EnemyWave;
+            GameUI.Instance.EnemyRemainingUpdate(EnemyRemaining);
             ActivateSpawner();
             ActivateBaseWeapon();
         }
@@ -171,13 +172,11 @@ namespace SenHayato.Runtime
         {
             if (resutl == GameResult.Victory)
             {
-                Debug.Log($"Menang");
-                //Tampilkan font Menang dan back to menu
+                GameUI.Instance.GameOverUpdate("Victory");
             }
             else if (resutl == GameResult.Lose)
             {
-                //Tampilkan font Kalah dan back to menu
-                Debug.Log($"Kalah");
+                GameUI.Instance.GameOverUpdate("Better Luck Next Time");
             }
             else
             {

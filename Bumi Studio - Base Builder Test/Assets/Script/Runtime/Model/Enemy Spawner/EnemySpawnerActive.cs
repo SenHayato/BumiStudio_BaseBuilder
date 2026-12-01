@@ -69,6 +69,7 @@ namespace SenHayato.Runtime
             if (_gameManager.EnemyRemaining > 0)
             {
                 _gameManager.EnemyRemaining--;
+                GameUI.Instance.EnemyRemainingUpdate(_gameManager.EnemyRemaining);
             }
         }
     }
