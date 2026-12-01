@@ -120,6 +120,7 @@ namespace SenHayato.Runtime
             StopCoroutine(_damageLoop);
             _damageLoop = null;
             _target = null;
+            _bulletRenderer.enabled = false;
 
             if (_baseWeaponActive != null)
             {
@@ -147,7 +148,7 @@ namespace SenHayato.Runtime
         {
             while (true)
             {
-                if (idamageable == null)
+                if (_target == null)
                     yield break;
 
                 idamageable.TakeDamage(_baseWeaponActive.Attack);
