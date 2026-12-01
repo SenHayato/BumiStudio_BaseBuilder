@@ -44,5 +44,8 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Visual Effect
+    uniqueID: 1560882751
+    locked: 0
   m_RenderingLayers:
   - Default

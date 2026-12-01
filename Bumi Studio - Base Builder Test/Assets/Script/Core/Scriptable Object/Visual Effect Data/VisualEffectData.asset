@@ -13,5 +13,9 @@ MonoBehaviour:
   m_Name: VisualEffectData
   m_EditorClassIdentifier: 
   VisualEffects:
+  - VisualEffectType: 2
+    VisualPrefabs: {fileID: 4137444955756003894, guid: 8f8783259a06ea646aef2bcb7e8f2343, type: 3}
   - VisualEffectType: 0
-    VisualPrefabs: {fileID: 0}
+    VisualPrefabs: {fileID: 7391797567040537374, guid: a05b1743113237a41a38c220ba1e4e4c, type: 3}
+  - VisualEffectType: 1
+    VisualPrefabs: {fileID: 590167383727541583, guid: e6d718fdb44de97418a30bbcb636405d, type: 3}
