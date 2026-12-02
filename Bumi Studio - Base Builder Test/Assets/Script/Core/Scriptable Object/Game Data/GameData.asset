@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: GameData
   m_EditorClassIdentifier: 
   MaxWave: 3
-  EnemyCount: 2
+  EnemyCount: 4
   EnemyIncrease: 2

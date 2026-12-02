@@ -10,7 +10,7 @@ namespace SenHayato.Runtime
         public void PlayModeSetUp()
         {
             GridToggler(false);
-            ApplyGravity();
+            ApplyGravity(true);
         }
 
         public void GridToggler(bool isToggler)
@@ -18,12 +18,12 @@ namespace SenHayato.Runtime
             _gridManager.gameObject.SetActive(isToggler);
         }
 
-        private void ApplyGravity()
+        public void ApplyGravity(bool toggler)
         {
             Building[] buildings = _gridManager.BasePlace.GetComponentsInChildren<Building>();
             foreach(var build in buildings)
             {
-                build.ApplyGravity();
+                build.ApplyGravity(toggler);
             }
         }
     }

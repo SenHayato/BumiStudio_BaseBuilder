@@ -39,12 +39,19 @@ namespace SenHayato.Runtime
         {
             _maxHealth = _buildingData.Health;
             _health = _maxHealth;
-            _rigidBody.bodyType = RigidbodyType2D.Static;
+            ApplyGravity(false);
         }
 
-        public void ApplyGravity()
+        public void ApplyGravity(bool toggler)
         {
-            _rigidBody.bodyType = RigidbodyType2D.Dynamic;
+            if (toggler)
+            {
+                _rigidBody.bodyType = RigidbodyType2D.Dynamic;
+            }
+            else
+            {
+                _rigidBody.bodyType = RigidbodyType2D.Static;
+            }
         }
 
         public virtual void TakeDamage(int damage)

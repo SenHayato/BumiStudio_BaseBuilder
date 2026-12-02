@@ -14,6 +14,7 @@ namespace SenHayato.Runtime
 
         public void Enter()
         {
+            BaseManager.Instance.ApplyGravity(false);
             _gameManager.GameState = GameState.Building;
             _gameManager.GameResult = GameResult.OnProgress;
             BaseManager.Instance.GridToggler(true);
