@@ -21,4 +21,4 @@ MonoBehaviour:
   WeaponName: Cannon Turret
   Attack: 50
   AttackRange: 5.25
-  AttackSpeed: 6
+  AttackSpeed: 4

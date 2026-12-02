@@ -752,6 +752,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _buildingPanel: {fileID: 1625874506}
   _buildText: {fileID: 2102800791}
+  _coreButton: {fileID: 537011755}
   _baseTransform: {fileID: 1842265778}
 --- !u!1 &156725311
 GameObject:
@@ -2719,6 +2720,7 @@ MonoBehaviour:
   GameState: 0
   MaxWave: 0
   OnWave: 0
+  IsFirstWave: 1
   EnemyWave: 0
   EnemyMultiple: 0
   EnemyRemaining: 0
@@ -6417,7 +6419,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 0}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1898370882}
+        m_TargetAssemblyTypeName: SenHayato.Runtime.GameUI, SenHayato.Runtime
+        m_MethodName: BackToMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &1906658292
 CanvasRenderer:
   m_ObjectHideFlags: 0

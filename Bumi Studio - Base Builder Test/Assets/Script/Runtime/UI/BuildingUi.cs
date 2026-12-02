@@ -8,6 +8,7 @@ namespace SenHayato.Runtime
     {
         [SerializeField] private GameObject _buildingPanel;
         [SerializeField] private TextMeshProUGUI _buildText;
+        [SerializeField] private GameObject _coreButton;
         [SerializeField] private GameObject _baseTransform;
         public void PlayButton()
         {
@@ -18,9 +19,10 @@ namespace SenHayato.Runtime
             BaseManager.Instance.PlayModeSetUp();
         }
 
-        public void HudToggler(bool toggler)
+        public void HudToggler(bool toggler, bool isCore)
         {
             _buildingPanel.SetActive(toggler);
+            _coreButton.SetActive(isCore);
         }
 
         public bool CheckCore()

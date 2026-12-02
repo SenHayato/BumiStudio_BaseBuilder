@@ -27,7 +27,7 @@ namespace SenHayato.Runtime
 
         public void Exit()
         {
-
+            _gameManager.EnemyIncreasing();
         }
     }
 }

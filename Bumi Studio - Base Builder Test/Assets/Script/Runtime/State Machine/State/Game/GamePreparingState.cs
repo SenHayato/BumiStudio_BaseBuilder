@@ -19,7 +19,8 @@ namespace SenHayato.Runtime
             _gameManager.GameState = GameState.Preparing;
             _gameManager.WaveSetUp();
             _gameManager.CountdownToStart();
-            BuildingUi.Instance.HudToggler(false);
+            BuildingUi.Instance.HudToggler(false, _gameManager.IsFirstWave);
+            _gameManager.FirstWave();
         }
         public void Update()
         {

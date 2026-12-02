@@ -13,6 +13,7 @@ namespace SenHayato.Runtime
         public GameState GameState;
         public int MaxWave;
         public int OnWave;
+        public bool IsFirstWave = true;
         public int EnemyWave;
         public float EnemyMultiple;
         public int EnemyRemaining;
@@ -53,6 +54,14 @@ namespace SenHayato.Runtime
             StateMachine.ChangeState(GameBuildingState);
         }
 
+        public void FirstWave()
+        {
+            if (!IsFirstWave)
+                return;
+
+            IsFirstWave = false;
+        }
+
         private void Update()
         {
             StateMachine.Update();
@@ -61,9 +70,12 @@ namespace SenHayato.Runtime
         #region  State Method
         public void WaveSetUp()
         {
+            if (!IsFirstWave)
+                return;
             EnemyWave = _gameData.EnemyCount;
             EnemyMultiple = _gameData.EnemyIncrease;
             EnemyRemaining = EnemyWave;
+
         }
 
         //Panggil di Play Button di Game UI
@@ -146,8 +158,7 @@ namespace SenHayato.Runtime
         {
             if (OnWave < MaxWave)
             {
-                EnemyIncreasing();
-                StartWave();
+                StateMachine.ChangeState(GameBuildingState);
             }
             else
             {
@@ -156,7 +167,7 @@ namespace SenHayato.Runtime
             }
         }
         
-        private void EnemyIncreasing()
+        public void EnemyIncreasing()
         {
             EnemyWave *= (int)EnemyMultiple;
             EnemyRemaining = EnemyWave;

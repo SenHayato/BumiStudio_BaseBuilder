@@ -9,8 +9,13 @@ namespace SenHayato.Runtime
 
         public void PlayModeSetUp()
         {
-            _gridManager.gameObject.SetActive(false);
+            GridToggler(false);
             ApplyGravity();
+        }
+
+        public void GridToggler(bool isToggler)
+        {
+            _gridManager.gameObject.SetActive(isToggler);
         }
 
         private void ApplyGravity()

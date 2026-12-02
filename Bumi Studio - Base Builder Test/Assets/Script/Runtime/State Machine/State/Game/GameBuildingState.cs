@@ -16,7 +16,8 @@ namespace SenHayato.Runtime
         {
             _gameManager.GameState = GameState.Building;
             _gameManager.GameResult = GameResult.OnProgress;
-            BuildingUi.Instance.HudToggler(true);
+            BaseManager.Instance.GridToggler(true);
+            BuildingUi.Instance.HudToggler(true, _gameManager.IsFirstWave);
             GameUI.Instance.HudToggler(false);
         }
 
@@ -27,7 +28,7 @@ namespace SenHayato.Runtime
 
         public void Exit()
         {
-            BuildingUi.Instance.HudToggler(true);
+            BuildingUi.Instance.HudToggler(true, _gameManager.IsFirstWave);
         }
     }
 }
