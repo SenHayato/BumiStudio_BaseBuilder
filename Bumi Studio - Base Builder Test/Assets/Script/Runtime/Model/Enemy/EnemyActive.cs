@@ -68,7 +68,6 @@ namespace SenHayato.Runtime
         {
             StateMachineSetUp();
             StateMachine.ChangeState(EnemyMoveState);
-            AttackBoxToggler(false);
         }
 
         private void StateMachineSetUp()
@@ -84,6 +83,7 @@ namespace SenHayato.Runtime
         public void TakeDamage(int damage)
         {
             _health -= damage;
+            VisualEffectService.Instance.SpawnVisualEffect(VisualEffectType.Spark, transform.position);
 
             if (_health <= 0)
             {
@@ -146,26 +146,6 @@ namespace SenHayato.Runtime
 
         private bool inAttacking;
         private Coroutine _attackCoroutine;
-        public void Attack(bool isAttacking)
-        {
-            AttackBoxToggler(isAttacking);
-        }
-
-        // private IEnumerator AttackRate()
-        // {
-        //     while (inAttacking)
-        //     {
-        //         AttackBoxToggler(true);
-        //         yield return new WaitForSeconds(_attackSpeed);
-        //         AttackBoxToggler(false);
-        //         yield return new WaitForSeconds(_attackSpeed);
-        //     }
-        // }
-
-        private void AttackBoxToggler(bool isAttacking)
-        {
-            // _attackBox.SetActive(isAttacking);
-        }
         #endregion
     }
 }

@@ -16,6 +16,7 @@ namespace SenHayato.Runtime
         public void Enter()
         {
             _baseWeaponActive.WeaponState = BaseWeaponState.Attack;
+            VisualEffectService.Instance.SpawnVisualEffect(VisualEffectType.Burst, _baseWeaponActive.transform.position);
         }
 
         public void Update()

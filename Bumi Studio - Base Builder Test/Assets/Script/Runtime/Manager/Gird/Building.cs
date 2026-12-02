@@ -50,6 +50,8 @@ namespace SenHayato.Runtime
         public virtual void TakeDamage(int damage)
         {
             Health -= damage;
+            VisualEffectService.Instance.SpawnVisualEffect(VisualEffectType.Spark, transform.position);
+
             if (Health <= 0)
             {
                 Death();
@@ -58,7 +60,8 @@ namespace SenHayato.Runtime
         
         public virtual void Death()
         {
-            Destroy(gameObject, 0.2f);
+            VisualEffectService.Instance.SpawnVisualEffect(VisualEffectType.Explosion, transform.position);
+            Destroy(gameObject);
         }
     }
 }

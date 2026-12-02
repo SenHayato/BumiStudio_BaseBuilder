@@ -75,7 +75,7 @@ namespace SenHayato.Runtime
         
         private void WeaponDestroy()
         {
-            WeaponState = BaseWeaponState.Destroy;
+            StateMachine.ChangeState(weaponDestroyState);
         }
 
         private void Update()

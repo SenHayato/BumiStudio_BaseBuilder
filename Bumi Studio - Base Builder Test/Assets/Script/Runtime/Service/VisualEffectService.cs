@@ -15,9 +15,7 @@ namespace SenHayato.Runtime
             if (visualEffect == null)
                 return;
 
-            GameObject effectInstance = Instantiate(visualEffect.VisualPrefabs, position,
-                    Quaternion.identity);
-            //Matikan visual effect dari durasi particle system
+            Instantiate(visualEffect.VisualPrefabs, position, Quaternion.identity);
         }
     }
 }
