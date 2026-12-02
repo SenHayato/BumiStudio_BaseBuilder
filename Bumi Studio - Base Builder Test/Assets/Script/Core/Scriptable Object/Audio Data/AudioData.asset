@@ -14,7 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SoundEffects:
   - SoundType: 0
-    AudioClip: {fileID: 0}
-  - SoundType: 0
-    AudioClip: {fileID: 0}
-  Musics: []
+    AudioClip: {fileID: 8300000, guid: 615ad103c23750d48bf59acf73fa0605, type: 3}
+  - SoundType: 1
+    AudioClip: {fileID: 8300000, guid: 335521f858047494e8e43a3f0b8756ac, type: 3}
+  - SoundType: 4
+    AudioClip: {fileID: 8300000, guid: 875880cdbb4224e4db40ce53108cd77e, type: 3}
+  - SoundType: 2
+    AudioClip: {fileID: 8300000, guid: 066c3808422ef814f91ebd14c931dede, type: 3}
+  - SoundType: 3
+    AudioClip: {fileID: 8300000, guid: 653dc22151e1a5f44a128dc2ddb8c885, type: 3}
+  - SoundType: 6
+    AudioClip: {fileID: 8300000, guid: 8b5fd7e2b00db4b46afbee728699da5e, type: 3}
+  - SoundType: 5
+    AudioClip: {fileID: 8300000, guid: 2bb80c3941e3f534bba1204f327159f7, type: 3}
+  Musics:
+  - MusicType: 0
+    AudioClip: {fileID: 8300000, guid: ae1f94d3ab8f1634a902324356f60d35, type: 3}
+  - MusicType: 1
+    AudioClip: {fileID: 8300000, guid: ded38712dbe09374db1513cb094e1b1c, type: 3}

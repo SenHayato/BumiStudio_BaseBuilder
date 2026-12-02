@@ -16,7 +16,7 @@ namespace SenHayato.Core
 
     public enum SoundType
     {
-        Button, Death, Build, Shoot, Walk, Destroy, Wave, Attack
+        Button, Death, Build, Shoot, Destroy, Wave, Attack
     }
 
     public enum BaseWeaponType
