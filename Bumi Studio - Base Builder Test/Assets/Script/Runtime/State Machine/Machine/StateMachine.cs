@@ -30,6 +30,9 @@ namespace SenHayato.Runtime
             }
 
             CurrentState = newState;
+            if (_coroutineRunner == null)
+                return;
+                
             _coroutineRunner.StartCoroutine(EnterState());
         }
 

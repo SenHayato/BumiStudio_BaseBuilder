@@ -17,6 +17,7 @@ namespace SenHayato.Runtime
             _enemyActive.InState = UnitState.Dead;
             GameManager.Instance.CheckEnemy();
             VisualEffectService.Instance.SpawnVisualEffect(VisualEffectType.Explosion, _enemyActive.transform.position);
+            VisualEffectService.Instance.CameraShake();
             _enemyActive.DestroyEnemy();
         }
 

@@ -513,6 +513,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _visualEffectData: {fileID: 11400000, guid: 4ef862413bc898d48b3478d26a7b4e63, type: 2}
+  _cameraShakeDuration: 0.15
+  _cameraShakeMagnitude: 0.2
+  _cameraShakeRotation: 1
 --- !u!1 &2029017862
 GameObject:
   m_ObjectHideFlags: 0
