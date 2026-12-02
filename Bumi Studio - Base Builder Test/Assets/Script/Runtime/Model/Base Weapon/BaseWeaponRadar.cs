@@ -164,6 +164,7 @@ namespace SenHayato.Runtime
                     yield break;
 
                 idamageable.TakeDamage(_baseWeaponActive.Attack);
+                AudioService.Instance.PlaySound(SoundType.Shoot);
                 LineCastDebug(_baseWeaponActive.transform.position, _target.position);
 
                 _bulletRenderer.enabled = true;

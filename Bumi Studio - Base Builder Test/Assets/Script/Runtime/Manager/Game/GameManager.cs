@@ -50,7 +50,7 @@ namespace SenHayato.Runtime
         {
             SetUpData();
             SetUpStateMachine();
-
+            AudioService.Instance.PlayMusic(MusicType.Game);
             StateMachine.ChangeState(GameBuildingState);
         }
 
@@ -75,7 +75,6 @@ namespace SenHayato.Runtime
             EnemyWave = _gameData.EnemyCount;
             EnemyMultiple = _gameData.EnemyIncrease;
             EnemyRemaining = EnemyWave;
-
         }
 
         //Panggil di Play Button di Game UI

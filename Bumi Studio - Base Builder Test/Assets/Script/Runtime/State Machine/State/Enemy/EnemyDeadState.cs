@@ -15,6 +15,7 @@ namespace SenHayato.Runtime
         public void Enter()
         {
             _enemyActive.InState = UnitState.Dead;
+            AudioService.Instance.PlaySound(SoundType.Death);
             GameManager.Instance.CheckEnemy();
             VisualEffectService.Instance.SpawnVisualEffect(VisualEffectType.Explosion, _enemyActive.transform.position);
             VisualEffectService.Instance.CameraShake();

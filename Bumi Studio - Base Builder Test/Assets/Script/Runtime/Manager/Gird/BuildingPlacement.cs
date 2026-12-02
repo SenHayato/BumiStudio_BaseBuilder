@@ -175,6 +175,7 @@ namespace SenHayato.Runtime
                 _selectedBuilding.Size,
                 true
             );
+            AudioService.Instance.PlaySound(SoundType.Build);
         }
 
         public void RemoveBuilding(Building building)
@@ -188,6 +189,7 @@ namespace SenHayato.Runtime
                 false
             );
 
+            AudioService.Instance.PlaySound(SoundType.Build);
             Destroy(building.gameObject);
         }
 

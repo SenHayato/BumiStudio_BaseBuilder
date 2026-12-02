@@ -60,7 +60,9 @@ namespace SenHayato.Runtime
         
         public virtual void Death()
         {
-            VisualEffectService.Instance.SpawnVisualEffect(VisualEffectType.Explosion, transform.position);
+            VisualEffectService.Instance.SpawnVisualEffect(VisualEffectType.Explosion,
+                        transform.position);
+            AudioService.Instance.PlaySound(SoundType.Destroy);
             Destroy(gameObject);
         }
     }

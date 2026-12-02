@@ -124,6 +124,7 @@ namespace SenHayato.Runtime
                 }
 
                 idamageable.TakeDamage(_enemyActive.AttackDamage);
+                AudioService.Instance.PlaySound(SoundType.Attack);
                 _detectionRenderer.enabled = true;
                 yield return new WaitForSeconds(_enemyActive.AttackSpeed);
                 _detectionRenderer.enabled = false;

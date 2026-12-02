@@ -5,6 +5,11 @@ namespace SenHayato.Runtime
 {
     public class MainMenuActive : Singleton<MainMenuActive>
     {
+        private void OnEnable()
+        {
+            AudioService.Instance.PlayMusic(MusicType.Menu);
+        }
+        
         public void LoadGameScene()
         {
             SceneLoader.Instance.LoadScene(SceneName.Game);
