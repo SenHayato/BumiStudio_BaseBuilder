@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 240792290870754773, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.1133
+      objectReference: {fileID: 0}
     - target: {fileID: 2170717227974637811, guid: d22a9ca292e8ae040b14de1b58f1bdd0, type: 3}
       propertyPath: m_Name
       value: Big Enemy Variant

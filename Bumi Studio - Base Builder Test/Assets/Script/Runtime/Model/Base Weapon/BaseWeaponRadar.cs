@@ -14,6 +14,7 @@ namespace SenHayato.Runtime
         [SerializeField] private Transform _spriteRadar;
         [SerializeField] private bool _showRay = true;
         [SerializeField] private LineRenderer _bulletRenderer;
+        [SerializeField] private Transform _weaponTransform;
 
         private SpriteRenderer _spriteRadarRenderer;
         private Vector3 _spriteRadarInitialScale;
@@ -39,6 +40,17 @@ namespace SenHayato.Runtime
         private void Update()
         {
             DetectTarget();
+            WeaponLookTarget();
+        }
+
+        private void WeaponLookTarget()
+        {
+            if (_target == null)
+                return;
+
+            Vector2 direction = _target.position - _weaponTransform.position;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            _weaponTransform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
 
         private void DetectTarget()
