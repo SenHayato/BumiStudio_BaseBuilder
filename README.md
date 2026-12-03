@@ -1,4 +1,4 @@
-# BumiStudio_BaseBuilder
+# Bumi Studio — Game Programmer Technical Test 
 
 # [Jelly Defense]
 
