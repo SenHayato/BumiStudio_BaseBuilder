@@ -18,7 +18,17 @@ Player can win when they survive all waves of enemy and the core doesn't destroy
 
 ## Technical Decisions
 
+- State Machine
+Instead of writing the logic from if else logic for behaviour, I use State Machine system. Using State Machine, it allows to runs different behaviour or state script independently wihout bothering other state scripts.
 
+- Scriptable Objects
+There are many objects that using data configuration when the game runs, so I use scriptable object to save the data as asset that can be modify outside without opening the script, can be used and accesed by other scripts and GameObjects without saving the data on the MonoBehaviour script.
+
+- Modular Architecture
+Instead writing all the system in one script, using Modular Architecture, I seperate the game system to smaller part and each part is responsible to each system (e.g. AudioService, GameManager, BaseManager, SceneLoader).
+
+- Enumeration List
+Most of the time I build the game, I make Enum List to define data with the name that cannot be changed (e.g. idle, attack, move). Using Enum, it's easier when looking for the data and minimilize mistakes when writing scripts needing the data. It can also limit how much data types needed.
 
 ## What I Would Do With More Time
 
