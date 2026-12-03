@@ -30,6 +30,9 @@ Instead writing all the system in one script, using Modular Architecture, I sepe
 - Enumeration List
 Most of the time I build the game, I make Enum List to define data with the name that cannot be changed (e.g. idle, attack, move). Using Enum, it's easier when looking for the data and minimilize mistakes when writing scripts needing the data. It can also limit how much data types needed.
 
+- Assembly
+I collect the scripts and compile them to assembly and change it to dll. file. Using Assemlby, I can seperate scripts to some different parts. It can cut compiling time when saving edited scripts and sometimes, it can be used to seperate what scripts that has to be build and not.
+
 ## What I Would Do With More Time
 
 If I have two to three days extra time, I will...
