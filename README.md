@@ -14,7 +14,7 @@ Player can win when they survive all waves of enemy and the core doesn't destroy
 2. Run the game exe file.
 
 - Engine & Version Used = Unity Engine 6000.0.75f1
-- Build Location =
+- Build Location = https://drive.google.com/drive/folders/1Hwy3sPPDQVXlt-otCjkTaIeJ3WvcG4ds?usp=sharing
 
 ## Technical Decisions
 
