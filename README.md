@@ -57,4 +57,4 @@ If I have two to three days extra time, I will...
 
 ### Scope Discipline
 
-Despite having some bugs and technical issues, I think I already make a prototype game where it has an objective and can be run.
+Despite having some bugs and technical issues, I think I already make a prototype game where it has an objective and can be run. I focused on making the core gameplay and ensuring prototype had a clear objective with a playable loop.
